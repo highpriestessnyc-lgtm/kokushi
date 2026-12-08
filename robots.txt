@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://highpriestessnyc-lgtm.github.io/kokushi/sitemap.xml
