@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EKGJ4VE5RC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EKGJ4VE5RC');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>五行神社巡礼 — GOKO SHRINE QUEST</title>
@@ -905,13 +913,11 @@ function domesticHTML(s) {
 }
 
 function travelHTML(s) {
-  const stay = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.pref);
-  const tour = 'https://www.getyourguide.com/s/?q=' + encodeURIComponent(s.name);
+  const tour = 'https://www.tiqets.com/en/search?q=' + encodeURIComponent(s.name);
   return `
       <div class="travel-plan">
         <div class="travel-head">🧳 巡礼プラン <span class="pr-badge">PR</span></div>
         <div class="travel-links">
-          <a href="${stay}" target="_blank" rel="noopener sponsored">🏨 ${s.pref}の宿</a>
           <a href="${tour}" target="_blank" rel="noopener sponsored">🎟 ${s.name}周辺の体験</a>
         </div>
         ${domesticHTML(s)}
@@ -933,10 +939,8 @@ function setStickyShrine(s) {
   if (!bar || stickyClosed()) return;
   document.getElementById('stickyName').textContent = '⛩ ' + s.name;
   document.getElementById('stickySub').textContent = s.pref + ' への巡礼に';
-  const stay = 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(s.pref);
   document.getElementById('stickyBtns').innerHTML =
-    `<a href="${rakutenHref(s.pref)}" target="_blank" rel="noopener sponsored">🏨 楽天トラベルで宿を探す</a><img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=${A8_RAKUTEN.a8mat}" alt="">` +
-    `<a class="sub" href="${stay}" target="_blank" rel="noopener sponsored">Booking.com</a>`;
+    `<a href="${rakutenHref(s.pref)}" target="_blank" rel="noopener sponsored">🏨 楽天トラベルで宿を探す</a><img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=${A8_RAKUTEN.a8mat}" alt="">`;
   bar.classList.add('show');
   document.body.classList.add('sticky-on');
 }
