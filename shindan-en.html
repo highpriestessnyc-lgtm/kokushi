@@ -300,17 +300,23 @@ const SHRINE_TOTAL = 88;
 // HOW TO ACTIVATE: paste the real affiliate links below.
 // While a link is '' (empty), its button is hidden. If all three are empty,
 // the whole "Plan your visit" block is hidden — safe to publish as-is.
-// tours/stay: PLAIN brand links (no affiliate IDs baked in).
+const A8_RAKUTEN = { a8mat: '4BERA4+8WB88I+2HOM+6L1YA', hgc: '0eb4779e.5d30c5ba.0eb4779f.b871e4e3', media: 'a26102975968' };
+function a8Stay() {
+  const dest = 'https://travel.rakuten.co.jp/';
+  const inner = 'http://hb.afl.rakuten.co.jp/hgc/' + A8_RAKUTEN.hgc + '/' + A8_RAKUTEN.media + '_' + A8_RAKUTEN.a8mat.replace(/\+/g, '_') + '?pc=' + encodeURIComponent(dest) + '&m=' + encodeURIComponent(dest);
+  return 'https://rpx.a8.net/svt/ejp?a8mat=' + A8_RAKUTEN.a8mat + '&rakuten=y&a8ejpredirect=' + encodeURIComponent(inner);
+}
+// tours: Tiqets plain links, converted by Travelpayouts Drive (project 592681, Tiqets connected). stay: A8.net Rakuten Travel tracked link (a8Stay).
 // Travelpayouts Drive (script installed in <head>) automatically switches
 // plain travel-brand links on the page into tracked Travelpayouts affiliate links.
 // If Drive is ever removed, replace these with direct affiliate links instead.
 // esim: one Japan eSIM link used for every result (Airalo, switched by Drive)
 const TRAVEL_LINKS = {
-  water: { tours:'https://www.getyourguide.com/s/?q=Kurama%20Kibune%20Kyoto', stay:'https://www.booking.com/searchresults.html?ss=Kyoto', area:'Kyoto', pair:'https://www.getyourguide.com/s/?q=Kurama%20Kibune', pairLabel:'Kurama & Kibune — the mountain route above your shrine' },   // Kifune Shrine — Kibune/Kurama, Kyoto
-  metal: { tours:'https://www.getyourguide.com/s/?q=Kyoto', stay:'https://www.booking.com/searchresults.html?ss=Kyoto', area:'Kyoto', pair:'https://www.getyourguide.com/s/?q=Nijo%20Castle%20Kyoto', pairLabel:'Nijo Castle — a short walk from your shrine' },   // Mikane Shrine — central Kyoto
-  earth: { tours:'https://www.getyourguide.com/s/?q=Izumo', stay:'https://www.booking.com/searchresults.html?ss=Izumo', area:'Izumo & Matsue', pair:'https://www.getyourguide.com/s/?q=Matsue', pairLabel:'Matsue — castle town on the same Izumo route' }, // Izumo Taisha — Shimane
-  fire:  { tours:'https://www.getyourguide.com/s/?q=Ise%20Grand%20Shrine', stay:'https://www.booking.com/searchresults.html?ss=Ise', area:'Ise', pair:'https://www.getyourguide.com/s/?q=Ise-Shima', pairLabel:'Ise-Shima — the sacred coast beyond the shrine' },      // Ise Grand Shrine (Naiku) — Mie
-  wood:  { tours:'https://www.getyourguide.com/s/?q=Mount%20Fuji', stay:'https://www.booking.com/searchresults.html?ss=Fujinomiya', area:'Mt Fuji & Fujinomiya', pair:'https://www.getyourguide.com/s/?q=Shiraito%20Falls', pairLabel:'Shiraito Falls — Fuji\'s sacred waters, on the same route' }, // Fujisan Hongu Sengen Taisha
+  water: { tours:'https://www.tiqets.com/en/search?q=Kurama%20Kibune%20Kyoto', stay:a8Stay(), area:'Kyoto', pair:'https://www.tiqets.com/en/search?q=Kurama%20Kibune', pairLabel:'Kurama & Kibune — the mountain route above your shrine' },   // Kifune Shrine — Kibune/Kurama, Kyoto
+  metal: { tours:'https://www.tiqets.com/en/search?q=Kyoto', stay:a8Stay(), area:'Kyoto', pair:'https://www.tiqets.com/en/search?q=Nijo%20Castle%20Kyoto', pairLabel:'Nijo Castle — a short walk from your shrine' },   // Mikane Shrine — central Kyoto
+  earth: { tours:'https://www.tiqets.com/en/search?q=Izumo', stay:a8Stay(), area:'Izumo & Matsue', pair:'https://www.tiqets.com/en/search?q=Matsue', pairLabel:'Matsue — castle town on the same Izumo route' }, // Izumo Taisha — Shimane
+  fire:  { tours:'https://www.tiqets.com/en/search?q=Ise%20Grand%20Shrine', stay:a8Stay(), area:'Ise', pair:'https://www.tiqets.com/en/search?q=Ise-Shima', pairLabel:'Ise-Shima — the sacred coast beyond the shrine' },      // Ise Grand Shrine (Naiku) — Mie
+  wood:  { tours:'https://www.tiqets.com/en/search?q=Mount%20Fuji', stay:a8Stay(), area:'Mt Fuji & Fujinomiya', pair:'https://www.tiqets.com/en/search?q=Shiraito%20Falls', pairLabel:'Shiraito Falls — Fuji\'s sacred waters, on the same route' }, // Fujisan Hongu Sengen Taisha
 };
 const ESIM_LINK = 'https://www.airalo.com/japan-esim';
 
@@ -318,7 +324,7 @@ function travelBlock(attr, s) {
   const t = TRAVEL_LINKS[attr] || {};
   const items = [];
   if (t.tours) items.push(`<a href="${t.tours}" target="_blank" rel="noopener sponsored"><span>🎟️</span><span><b>Tours & experiences near ${s.name}</b></span><span class="go">→</span></a>`);
-  if (t.stay)  items.push(`<a href="${t.stay}" target="_blank" rel="noopener sponsored"><span>🏨</span><span><b>Stay in ${t.area || s.pref}</b></span><span class="go">→</span></a>`);
+  if (t.stay)  items.push(`<a href="${t.stay}" target="_blank" rel="noopener sponsored"><span>🏨</span><span><b>Stay in ${t.area || s.pref}</b> — Rakuten Travel</span><span class="go">→</span></a>`);
   if (t.pair) items.push(`<a href="${t.pair}" target="_blank" rel="noopener sponsored"><span>🧭</span><span><b>Make a day of it</b> — ${t.pairLabel}</span><span class="go">→</span></a>`);
   if (ESIM_LINK) items.push(`<a href="${ESIM_LINK}" target="_blank" rel="noopener sponsored"><span>📶</span><span><b>eSIM for Japan</b> — stay connected on your pilgrimage</span><span class="go">→</span></a>`);
   if (!items.length) return '';
